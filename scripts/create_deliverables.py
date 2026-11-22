@@ -183,7 +183,7 @@ def create_submission_pdf():
         Paragraph("The project generates a synthetic dataset, applies regex cleaning, tokenizes and filters text, calculates sentiment, detects mismatches, exports cleaned data and creates three visualizations.", styles["BodyText"]),
         Spacer(1, 12),
         Paragraph("Repository", styles["Heading1"]),
-        Paragraph("Add the public GitHub repository link here before Moodle submission.", styles["BodyText"]),
+        Paragraph("https://github.com/TusharBBadgujar/python-product-review-G12", styles["BodyText"]),
         Spacer(1, 12),
         Paragraph("Verified Results", styles["Heading1"]),
         Paragraph("3000 reviews generated; 2972 valid records analyzed; 256 mismatches detected; mismatch percentage 8.61%.", styles["BodyText"]),

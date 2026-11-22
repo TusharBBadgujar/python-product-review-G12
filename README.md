@@ -8,6 +8,10 @@
 
 Online sellers receive thousands of product reviews but cannot read them all. This project cleans review text, identifies frequent words, compares lexicon-based sentiment with star ratings, and highlights mismatches.
 
+## GitHub repository
+
+https://github.com/TusharBBadgujar/python-product-review-G12
+
 ## Dataset
 
 The application automatically generates 3,000 synthetic reviews in `data/reviews.csv`. Fields include product, category, rating, date, and review text. Synthetic messy values include mixed date formats, URLs, mentions, emojis, and repeated letters.
