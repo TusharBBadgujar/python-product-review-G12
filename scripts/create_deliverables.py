@@ -112,7 +112,7 @@ def create_slides():
     add_slide(prs, "Product Review Text & Rating Analyzer", [
         "Python PG Group Project - G12",
         "Project P22",
-        "Members: FM1122, FM1205",
+        "Members: FM1118, FM1205",
         "Problem: Analyze large volumes of product reviews",
     ])
     add_slide(prs, "Problem & Objectives", [
@@ -174,7 +174,7 @@ def create_submission_pdf():
         Spacer(1, 16),
         Paragraph("<b>Project Number:</b> P22", styles["Heading2"]),
         Paragraph("<b>Group:</b> G12", styles["Heading2"]),
-        Paragraph("<b>Members:</b> FM1122, FM1205", styles["Heading2"]),
+        Paragraph("<b>Members:</b> FM1118, FM1205", styles["Heading2"]),
         Spacer(1, 20),
         Paragraph("Problem Statement", styles["Heading1"]),
         Paragraph("Build a tool that cleans product reviews, finds frequent words and compares lexicon-based sentiment with star ratings.", styles["BodyText"]),
@@ -196,7 +196,7 @@ def create_submission_pdf():
 
 def create_slides_pdf():
     slides = [
-        ("Product Review Text & Rating Analyzer", ["Python PG Group Project - G12", "Project P22", "Members: FM1122, FM1205"]),
+        ("Product Review Text & Rating Analyzer", ["Python PG Group Project - G12", "Project P22", "Members: FM1118, FM1205"]),
         ("Problem & Objectives", ["Clean noisy review text", "Measure word frequency and sentiment", "Compare sentiment with star ratings", "Identify mismatches"]),
         ("Dataset & Cleaning", ["3000 synthetic reviews", "Mixed dates, URLs, mentions and emojis", "Regex cleaning and repeated-letter normalization", "Tokenization and stop-word removal"]),
         ("Technology & Architecture", ["Pandas for cleaning and analysis", "NumPy for numeric calculations", "Matplotlib for visualizations", "Cleaning, analysis and visuals modules"]),

@@ -89,7 +89,7 @@ python -m unittest discover -s tests -v
 
 ## Group members
 
-- FM1122
+- FM1118
 - FM1205
 
 ## Resume bullet
