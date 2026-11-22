@@ -3,7 +3,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
 from pptx.util import Inches, Pt
-from reportlab.lib.pagesizes import A4
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.pdfgen import canvas
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 
@@ -193,8 +194,40 @@ def create_submission_pdf():
     document.build(content)
 
 
+def create_slides_pdf():
+    slides = [
+        ("Product Review Text & Rating Analyzer", ["Python PG Group Project - G12", "Project P22", "Members: FM1122, FM1205"]),
+        ("Problem & Objectives", ["Clean noisy review text", "Measure word frequency and sentiment", "Compare sentiment with star ratings", "Identify mismatches"]),
+        ("Dataset & Cleaning", ["3000 synthetic reviews", "Mixed dates, URLs, mentions and emojis", "Regex cleaning and repeated-letter normalization", "Tokenization and stop-word removal"]),
+        ("Technology & Architecture", ["Pandas for cleaning and analysis", "NumPy for numeric calculations", "Matplotlib for visualizations", "Cleaning, analysis and visuals modules"]),
+        ("Analysis Features", ["Lexicon sentiment scores", "Positive, negative and neutral labels", "Top 20 words", "Mismatch detection"]),
+        ("Rating Distribution", ["2972 valid records analyzed", "Rating distribution by star rating"], ROOT / "outputs/rating_distribution.png"),
+        ("Top Words", ["Stop-words removed", "Counter ranks the top 20 words"], ROOT / "outputs/top_words.png"),
+        ("Rating vs. Sentiment", ["256 mismatches detected", "Mismatch percentage: 8.61%"], ROOT / "outputs/rating_vs_sentiment.png"),
+        ("Execution & Conclusion", ["Live demo: python main.py", "Cleaned CSV and 3 charts generated", "GitHub and README prepared"]),
+    ]
+    pdf = canvas.Canvas(str(ROOT / "G12_slides.pdf"), pagesize=landscape(A4))
+    width, height = landscape(A4)
+    for slide in slides:
+        title = slide[0]
+        bullets = slide[1]
+        chart = slide[2] if len(slide) > 2 else None
+        pdf.setFont("Helvetica-Bold", 24)
+        pdf.drawString(40, height - 50, title)
+        pdf.setFont("Helvetica", 16)
+        y = height - 100
+        for bullet in bullets:
+            pdf.drawString(55, y, f"- {bullet}")
+            y -= 30
+        if chart:
+            pdf.drawImage(str(chart), width - 430, 55, width=390, height=390, preserveAspectRatio=True, anchor="c")
+        pdf.showPage()
+    pdf.save()
+
+
 if __name__ == "__main__":
     create_execution_screenshots()
     create_slides()
+    create_slides_pdf()
     create_submission_pdf()
-    print("Created screenshots, G12_slides.pptx, and G12_submission.pdf")
+    print("Created screenshots, G12_slides.pptx, G12_slides.pdf, and G12_submission.pdf")
