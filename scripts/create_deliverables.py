@@ -112,56 +112,95 @@ def create_slides():
     add_slide(prs, "Product Review Text & Rating Analyzer", [
         "Python PG Group Project - G12",
         "Project P22",
-        "Members: FM1118, FM1205",
-        "Problem: Analyze large volumes of product reviews",
+        "Team: FM1118 and FM1205",
+        "Application: Product Review Text & Rating Analyzer",
     ])
-    add_slide(prs, "Problem & Objectives", [
-        "Clean noisy review text",
-        "Measure word frequency and sentiment",
-        "Compare text sentiment with star ratings",
-        "Identify rating/sentiment mismatches",
+    add_slide(prs, "Business Problem", [
+        "Online sellers receive thousands of reviews and cannot inspect every comment.",
+        "A star rating does not always explain the customer's reason.",
+        "Goal: convert noisy review text into measurable and useful summaries.",
+        "Output: clean data, sentiment class, word frequency and mismatch report.",
     ])
-    add_slide(prs, "Dataset & Cleaning", [
-        "3000 synthetic reviews",
-        "Mixed date formats, URLs, mentions and emojis",
-        "Regex-based URL, mention and emoji removal",
-        "Repeated-letter normalization and tokenization",
-        "Stop-word removal using a set",
+    add_slide(prs, "Project Objectives", [
+        "Remove URLs, mentions, emojis and repeated characters.",
+        "Convert mixed date formats and validate important fields.",
+        "Tokenize text and remove common stop words.",
+        "Compare lexicon sentiment with 1-to-5 star ratings.",
+        "Produce charts and export the cleaned dataset.",
     ])
-    add_slide(prs, "Technology & Architecture", [
-        "Pandas: cleaning and group analysis",
-        "NumPy: numeric calculations",
-        "Matplotlib: three visualizations",
-        "Counter and dictionaries: word and sentiment analysis",
-        "Modules: cleaning.py, analysis.py, visuals.py",
+    add_slide(prs, "Dataset Used", [
+        "3,000 synthetic product reviews generated deterministically.",
+        "Five products across Electronics, Sports, Appliances and Fitness.",
+        "Columns: product, category, rating, date and review_text.",
+        "Noise includes URLs, @mentions, emojis and mixed dates.",
+        "Result: 2,972 valid records after cleaning and validation.",
     ])
-    add_slide(prs, "Analysis Features", [
-        "Lexicon-based sentiment scores",
-        "Positive, negative and neutral labels",
-        "Top 20 words",
-        "Mismatch detection",
-        "Sentiment comparison by product",
+    add_slide(prs, "System Architecture", [
+        "main.py orchestrates the complete processing pipeline.",
+        "data/generate_data.py creates or loads the review dataset.",
+        "src/cleaning.py cleans text and normalizes fields.",
+        "src/analysis.py calculates sentiment, word counts and mismatches.",
+        "src/visuals.py creates charts; CSV and PNG files are exported.",
+    ])
+    add_slide(prs, "Text Cleaning and Pre-processing", [
+        "URLs and @mentions are removed using regular expressions.",
+        "Emojis and extra whitespace are removed; text is lowercased.",
+        "Repeated letters are normalized: 'sooo good' -> 'so good'.",
+        "Stop words such as 'is', 'the' and 'very' are removed.",
+        "Cleaned text and a word-token list are stored in new columns.",
+    ])
+    add_slide(prs, "Sentiment and Mismatch Logic", [
+        "Positive lexicon: excellent, great, love, useful, recommended...",
+        "Negative lexicon: poor, broken, hate, waste, slow, terrible...",
+        "Sentiment score = positive word count - negative word count.",
+        "Positive score > 0; Negative score < 0; otherwise Neutral.",
+        "Mismatch: rating >= 4 with negative text, or rating <= 2 with positive text.",
+    ])
+    add_slide(prs, "Python Tools and Their Roles", [
+        "Pandas: CSV loading, duplicate removal, cleaning and summaries.",
+        "NumPy: vectorized assignment of Positive, Negative and Neutral.",
+        "Counter: efficient counting for the top 20 words.",
+        "Dictionary and set: sentiment lexicons and fast word lookup.",
+        "Matplotlib: rating, word-frequency and scatter charts.",
     ])
     add_slide(prs, "Rating Distribution", [
         "3,000 reviews were generated",
-        "2972 valid records were analyzed",
-        "Rating distribution visualized as a bar chart",
+        "2,972 valid records were analyzed",
+        "The chart shows review counts for ratings 1 through 5.",
+        "Rating 5 has the highest volume.",
     ], ROOT / "outputs/rating_distribution.png")
-    add_slide(prs, "Top Words", [
-        "Stop-words removed before counting",
-        "Counter ranks word frequency",
-        "Top 20 words shown horizontally",
+    add_slide(prs, "Top 20 Frequent Words", [
+        "Stop words are removed before frequency counting.",
+        "Counter identifies the 20 most common meaningful words.",
+        "Words such as 'quality', 'product' and 'useful' occur frequently.",
+        "This provides an interpretable summary of customer themes.",
     ], ROOT / "outputs/top_words.png")
-    add_slide(prs, "Rating vs. Sentiment", [
-        "256 mismatched records found",
-        "Mismatch percentage: 8.61%",
-        "Scatter plot compares rating and text sentiment",
+    add_slide(prs, "Rating vs. Sentiment Result", [
+        "256 records have conflicting rating and text sentiment.",
+        "Mismatch percentage: 256 / 2972 x 100 = 8.61%.",
+        "Example: a 5-star rating with negative review words.",
+        "The scatter plot directly compares both measures.",
     ], ROOT / "outputs/rating_vs_sentiment.png")
-    add_slide(prs, "Execution & Conclusion", [
-        "Live demo: python main.py",
-        "Data, charts and cleaned CSV generated successfully",
-        "GitHub repository and README prepared",
-        "Resume-ready review mining project",
+    add_slide(prs, "Testing and Quality Checks", [
+        "Unit tests cover cleaning, emoji and URL removal.",
+        "Tests verify repeated-letter normalization and stop-word removal.",
+        "Separate tests validate date parsing and sentiment scoring.",
+        "Mismatch tests cover 5-star/negative and 1-star/positive cases.",
+        "Run: python -m unittest discover -s tests -v",
+    ])
+    add_slide(prs, "Execution and Outputs", [
+        "Run: python main.py",
+        "Generated: 3,000-row raw CSV and 2,972 valid cleaned records.",
+        "Exported: outputs/cleaned_reviews.csv",
+        "Created: three PNG charts and a mismatch summary.",
+        "Available: source code, README, tests and presentation on GitHub.",
+    ])
+    add_slide(prs, "Conclusion and Future Scope", [
+        "The project demonstrates a complete Python data-analysis workflow.",
+        "It combines Python fundamentals, Pandas, NumPy and visualisation.",
+        "Lexicon sentiment is simple, interpretable and suitable for a prototype.",
+        "Future work: machine-learning or transformer-based sentiment.",
+        "Future work: real API data and an interactive dashboard.",
     ])
     prs.save(ROOT / "G12_slides.pptx")
 
@@ -196,15 +235,20 @@ def create_submission_pdf():
 
 def create_slides_pdf():
     slides = [
-        ("Product Review Text & Rating Analyzer", ["Python PG Group Project - G12", "Project P22", "Members: FM1118, FM1205"]),
-        ("Problem & Objectives", ["Clean noisy review text", "Measure word frequency and sentiment", "Compare sentiment with star ratings", "Identify mismatches"]),
-        ("Dataset & Cleaning", ["3000 synthetic reviews", "Mixed dates, URLs, mentions and emojis", "Regex cleaning and repeated-letter normalization", "Tokenization and stop-word removal"]),
-        ("Technology & Architecture", ["Pandas for cleaning and analysis", "NumPy for numeric calculations", "Matplotlib for visualizations", "Cleaning, analysis and visuals modules"]),
-        ("Analysis Features", ["Lexicon sentiment scores", "Positive, negative and neutral labels", "Top 20 words", "Mismatch detection"]),
-        ("Rating Distribution", ["2972 valid records analyzed", "Rating distribution by star rating"], ROOT / "outputs/rating_distribution.png"),
-        ("Top Words", ["Stop-words removed", "Counter ranks the top 20 words"], ROOT / "outputs/top_words.png"),
-        ("Rating vs. Sentiment", ["256 mismatches detected", "Mismatch percentage: 8.61%"], ROOT / "outputs/rating_vs_sentiment.png"),
-        ("Execution & Conclusion", ["Live demo: python main.py", "Cleaned CSV and 3 charts generated", "GitHub and README prepared"]),
+        ("Product Review Text & Rating Analyzer", ["Python PG Group Project - G12", "Project P22", "Team: FM1118 and FM1205", "Product Review Text & Rating Analyzer"]),
+        ("Business Problem", ["Thousands of reviews make manual reading impractical", "Star ratings alone do not explain customer reasons", "Convert noisy review text into measurable summaries", "Deliver clean data, sentiment and mismatch reports"]),
+        ("Project Objectives", ["Clean URLs, mentions, emojis and repeated characters", "Normalize dates and validate review fields", "Tokenize text and remove stop words", "Compare sentiment with 1-to-5 ratings", "Create charts and export cleaned data"]),
+        ("Dataset Used", ["3000 deterministic synthetic reviews", "Five products across four categories", "Fields: product, category, rating, date and review text", "Mixed dates, URLs, mentions and emojis", "2972 valid records after cleaning"]),
+        ("System Architecture", ["main.py runs the complete pipeline", "generate_data.py creates or loads the dataset", "cleaning.py cleans text and normalizes values", "analysis.py calculates sentiment and mismatches", "visuals.py creates charts and exports outputs"]),
+        ("Text Cleaning and Pre-processing", ["Regex removes URLs, mentions and emojis", "Text is lowercased and extra whitespace is removed", "Repeated letters are normalized", "Stop words are removed using a set", "Clean text and tokens are stored in new columns"]),
+        ("Sentiment and Mismatch Logic", ["Positive lexicon: excellent, great, love, useful", "Negative lexicon: poor, broken, hate, waste, terrible", "Score = positive word count minus negative word count", "Positive: >0; Negative: <0; Neutral: 0", "Mismatch: high rating with negative text or low rating with positive text"]),
+        ("Python Tools and Their Roles", ["Pandas: loading, cleaning and grouped summaries", "NumPy: vectorized sentiment labels", "Counter: efficient top-word frequency", "Dictionary/set: lexicons and stop-word lookup", "Matplotlib: charts for reporting"]),
+        ("Rating Distribution", ["3000 reviews generated", "2972 valid records analyzed", "Bar chart shows counts for ratings 1 through 5", "Rating 5 has the highest volume"], ROOT / "outputs/rating_distribution.png"),
+        ("Top 20 Frequent Words", ["Stop words removed before counting", "Counter ranks the top meaningful words", "Quality, product and useful occur frequently", "Supports identification of recurring themes"], ROOT / "outputs/top_words.png"),
+        ("Rating vs. Sentiment Result", ["256 records conflict between rating and text sentiment", "Mismatch percentage: 256 / 2972 x 100 = 8.61%", "Example: 5-star rating with negative text", "Scatter plot compares both measures"], ROOT / "outputs/rating_vs_sentiment.png"),
+        ("Testing and Quality Checks", ["Tests cover cleaning and repeated letters", "Tests cover URLs, mentions and emojis", "Tests verify mixed date parsing", "Tests verify sentiment and mismatch logic", "Command: python -m unittest discover -s tests -v"]),
+        ("Execution and Outputs", ["Run: python main.py", "Raw dataset: 3000 reviews", "Cleaned CSV: 2972 valid records", "Three PNG charts generated", "Source, README, tests and slides on GitHub"]),
+        ("Conclusion and Future Scope", ["Demonstrates a complete Python data-analysis workflow", "Combines fundamentals, Pandas, NumPy and visualisation", "Lexicon sentiment is simple and interpretable", "Future: ML or transformer sentiment", "Future: real API data and an interactive dashboard"]),
     ]
     pdf = canvas.Canvas(str(ROOT / "G12_slides.pdf"), pagesize=landscape(A4))
     width, height = landscape(A4)
